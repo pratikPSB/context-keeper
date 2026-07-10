@@ -1,0 +1,17 @@
+{
+  "name": "context-keeper",
+  "description": "Never lose work to Claude Code's context compaction. Backs up transcripts before every compaction, checkpoints session state to files, plans work in session-sized phases, and resumes with a clean context.",
+  "version": "0.1.0",
+  "author": {
+    "name": "pratik bharad"
+  },
+  "keywords": [
+    "compaction",
+    "context",
+    "checkpoint",
+    "session",
+    "handoff",
+    "workflow"
+  ],
+  "license": "MIT"
+}

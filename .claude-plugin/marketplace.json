@@ -1,0 +1,13 @@
+{
+  "name": "context-keeper",
+  "owner": {
+    "name": "pratik bharad"
+  },
+  "plugins": [
+    {
+      "name": "context-keeper",
+      "source": "./",
+      "description": "Never lose work to Claude Code's context compaction — transcript backups, checkpoints, phased planning, and clean resume."
+    }
+  ]
+}
