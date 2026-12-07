@@ -1,0 +1,50 @@
+{
+  "name": "context-keeper",
+  "version": "0.2.0",
+  "description": "Never lose work to AI context compaction. Checkpoint, resume, and plan in session-sized phases from any AI IDE — via a CLI, an MCP server, or a Claude Code plugin.",
+  "keywords": [
+    "ai",
+    "agents",
+    "context",
+    "compaction",
+    "checkpoint",
+    "mcp",
+    "model-context-protocol",
+    "claude-code",
+    "cursor",
+    "windsurf",
+    "cline",
+    "codex",
+    "agents-md"
+  ],
+  "homepage": "https://github.com/pratikPSB/context-keeper#readme",
+  "bugs": {
+    "url": "https://github.com/pratikPSB/context-keeper/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pratikPSB/context-keeper.git"
+  },
+  "license": "MIT",
+  "author": "pratik bharad",
+  "bin": {
+    "context-keeper": "bin/context-keeper",
+    "context-keeper-mcp": "mcp/server.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "templates/",
+    "mcp/server.mjs"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "sh tests/cli.test.sh && sh tests/hooks.test.sh && node tests/mcp.test.mjs",
+    "test:pack": "sh tests/pack.test.sh"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}

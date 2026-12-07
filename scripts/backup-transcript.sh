@@ -51,19 +51,14 @@ cwd="$(json_get cwd)"
 [ -n "$cwd" ] || cwd="${CLAUDE_PROJECT_DIR:-$PWD}"
 [ -n "$trigger" ] || trigger="auto"
 
-backup_dir="$cwd/.context-keeper/transcripts"
-ts="$(date +%Y%m%d-%H%M%S 2>/dev/null || echo unknown)"
-sid_short="$(printf '%s' "$session_id" | cut -c1-8)"
-[ -n "$sid_short" ] || sid_short="session"
-
-rel_dest=".context-keeper/transcripts/${ts}-${sid_short}-${trigger}.jsonl"
-dest="$cwd/$rel_dest"
+CK="$(cd "$(dirname "$0")" && pwd)/../bin/context-keeper"
+set -- backup-transcript --file "$transcript_path" --trigger "$trigger"
+[ -n "$session_id" ] && set -- "$@" --session "$session_id"
 
 # --- back up ---------------------------------------------------------------
 
 if [ -n "$transcript_path" ] && [ -f "$transcript_path" ]; then
-  mkdir -p "$backup_dir" 2>/dev/null || true
-  if cp "$transcript_path" "$dest" 2>/dev/null; then
+  if rel_dest="$(CONTEXT_KEEPER_DIR="$cwd/.context-keeper" sh "$CK" "$@" 2>/dev/null)"; then
     sys="context-keeper: conversation is compacting (${trigger}). Full transcript backed up to ${rel_dest} — run /context-keeper:resume next session if context feels lost."
     ctx="A context compaction is occurring (trigger: ${trigger}). context-keeper saved the full pre-compaction transcript to ${rel_dest}. If earlier decisions or context appear missing afterward, recover them from that file, or from .context-keeper/STATE.md if a checkpoint exists."
     emit "PreCompact" "$ctx" "$sys"

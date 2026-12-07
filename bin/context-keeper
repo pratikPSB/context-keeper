@@ -1,0 +1,197 @@
+#!/bin/sh
+set -u
+
+_self="$0"
+while [ -h "$_self" ]; do
+  _link="$(readlink "$_self")"
+  case "$_link" in
+    /*) _self="$_link" ;;
+    *)  _self="$(dirname "$_self")/$_link" ;;
+  esac
+done
+PLUGIN_ROOT="$(cd "$(dirname "$_self")/.." && pwd)"
+TEMPLATES="$PLUGIN_ROOT/templates"
+
+if [ ! -f "$PLUGIN_ROOT/lib/core.sh" ]; then
+  echo "context-keeper: cannot find lib/core.sh under $PLUGIN_ROOT" >&2
+  exit 1
+fi
+. "$PLUGIN_ROOT/lib/core.sh"
+
+die() {
+  echo "context-keeper: $1" >&2
+  exit "${2:-1}"
+}
+
+need_value() {
+  [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value" 2
+}
+
+require_store() {
+  STORE="$(ck_dir)" || die "no project found from $PWD — run inside a project directory (one with .git), or set CONTEXT_KEEPER_DIR" 3
+}
+
+print_template() {
+  case "${1:-state}" in
+    plan)  cat "$TEMPLATES/plan.md" ;;
+    state) cat "$TEMPLATES/STATE.md" ;;
+    *)     die "unknown template '$1' (use: state | plan)" 2 ;;
+  esac
+}
+
+SRC=""
+NOTE=""
+parse_input() {
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      -) SRC="-"; shift ;;
+      --file) need_value "$@"; SRC="$2"; shift 2 ;;
+      --file=*) SRC="${1#--file=}"; shift ;;
+      --note) need_value "$@"; NOTE="$2"; shift 2 ;;
+      --note=*) NOTE="${1#--note=}"; shift ;;
+      *) die "unknown option '$1'" 2 ;;
+    esac
+  done
+}
+
+write_input() {
+  _writer="$1"; _kind="$2"; _label="$3"
+  [ -n "$SRC" ] || die "no content given — pass --file PATH, or '-' to read stdin (template: context-keeper template $_kind)" 2
+  if [ "$SRC" = "-" ]; then
+    OUT="$($_writer)"; _rc=$?
+  else
+    [ -r "$SRC" ] || die "cannot read file: $SRC"
+    OUT="$($_writer <"$SRC")"; _rc=$?
+  fi
+  case "$_rc" in
+    0) ;;
+    3) die "$_label content is empty — nothing written, existing file left untouched" ;;
+    *) die "failed to write $_label" ;;
+  esac
+}
+
+usage() {
+  cat <<'USAGE'
+context-keeper — never lose work to AI context compaction.
+
+Usage: context-keeper <command> [options]
+
+Commands:
+  checkpoint (--file PATH | -) [--note N]
+                       Save a checkpoint from a file, or from stdin with '-'.
+                       Writes .context-keeper/STATE.md + a timestamped snapshot.
+                       Empty input is refused; the existing STATE.md is kept.
+  resume               Print the latest STATE.md (and plan.md if present).
+  plan (--file PATH | -)
+                       Save a phased plan to .context-keeper/plan.md.
+  handoff (--file PATH | -) [--note N]
+                       End of phase: save a checkpoint and print the reset steps.
+  list                 List saved checkpoints and transcript backups.
+  template [state|plan]
+                       Print a blank template to fill in.
+  instructions         Print compact agent instructions, to add to an AI tool's
+                       global rules file (e.g. ~/.codex/AGENTS.md).
+  backup-transcript --file PATH [--trigger T] [--session ID]
+                       Copy a transcript into .context-keeper/transcripts/.
+  init                 Create the .context-keeper/ directory layout.
+  path                 Print the resolved .context-keeper directory.
+  help                 Show this help.
+
+Agents: pass content with a heredoc, e.g.
+  context-keeper checkpoint - <<'EOF'
+  # Checkpoint — ...
+  EOF
+
+The project is the nearest ancestor with .git or .context-keeper. Override with
+CONTEXT_KEEPER_DIR (path to the .context-keeper directory itself).
+USAGE
+}
+
+cmd="${1:-help}"
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+  checkpoint|handoff)
+    parse_input "$@"
+    require_store
+    write_input ck_write_state state checkpoint
+    echo "Checkpoint saved:"
+    echo "  $STORE/STATE.md (living checkpoint)"
+    echo "  $OUT (snapshot)"
+    [ -n "$NOTE" ] && echo "  note: $NOTE"
+    if [ "$cmd" = "handoff" ]; then
+      echo
+      echo "Phase wrapped up. Next: update docs and prepare a commit (ask before committing),"
+      echo "then start a fresh session and run 'context-keeper resume'."
+    fi
+    ;;
+
+  plan)
+    parse_input "$@"
+    require_store
+    write_input ck_write_plan plan plan
+    echo "Plan saved: $OUT"
+    ;;
+
+  resume|show|latest)
+    require_store
+    if ! ck_latest; then
+      echo "context-keeper: no checkpoint yet at $STORE/STATE.md." >&2
+      echo "Reconstruct from git status / git log / git diff, then save one with 'context-keeper checkpoint'." >&2
+      exit 1
+    fi
+    ;;
+
+  list)
+    require_store
+    ck_list
+    ;;
+
+  template)
+    print_template "${1:-state}"
+    ;;
+
+  instructions)
+    cat "$TEMPLATES/instructions.md"
+    ;;
+
+  backup-transcript)
+    file=""; trigger="manual"; session=""
+    while [ $# -gt 0 ]; do
+      case "$1" in
+        --file) need_value "$@"; file="$2"; shift 2 ;;
+        --file=*) file="${1#--file=}"; shift ;;
+        --trigger) need_value "$@"; trigger="$2"; shift 2 ;;
+        --trigger=*) trigger="${1#--trigger=}"; shift ;;
+        --session) need_value "$@"; session="$2"; shift 2 ;;
+        --session=*) session="${1#--session=}"; shift ;;
+        *) die "unknown option '$1'" 2 ;;
+      esac
+    done
+    [ -n "$file" ] || die "backup-transcript requires --file PATH" 2
+    require_store
+    ck_backup_transcript "$file" "$trigger" "$session" || die "could not back up transcript '$file'"
+    ;;
+
+  init)
+    require_store
+    ck_init >/dev/null || die "failed to create $STORE"
+    echo "Initialized context-keeper store at $STORE"
+    ;;
+
+  path)
+    require_store
+    echo "$STORE"
+    ;;
+
+  help|-h|--help)
+    usage
+    ;;
+
+  *)
+    echo "context-keeper: unknown command '$cmd'" >&2
+    echo >&2
+    usage >&2
+    exit 2
+    ;;
+esac
