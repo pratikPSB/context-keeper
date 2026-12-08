@@ -37,7 +37,7 @@ claude plugin install context-keeper@context-keeper
 ### Any AI IDE — the CLI and MCP server
 
 ```bash
-npm install -g context-keeper
+npm install -g agent-context-keeper
 ```
 
 This installs two commands: `context-keeper` (the CLI) and `context-keeper-mcp` (the MCP

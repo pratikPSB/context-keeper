@@ -1,5 +1,5 @@
 {
-  "name": "context-keeper",
+  "name": "agent-context-keeper",
   "version": "0.2.0",
   "description": "Never lose work to AI context compaction. Checkpoint, resume, and plan in session-sized phases from any AI IDE — via a CLI, an MCP server, or a Claude Code plugin.",
   "keywords": [

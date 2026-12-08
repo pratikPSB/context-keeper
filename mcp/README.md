@@ -37,12 +37,12 @@ it never falls back to a shared store in your home directory.
 
 ## Run it
 
-The server ships in the `context-keeper` npm package as the `context-keeper-mcp` command.
+The server ships in the `agent-context-keeper` npm package as the `context-keeper-mcp` command.
 Requires Node 18+ and a POSIX `sh` (macOS, Linux, WSL).
 
 - **npx** (nothing to install; used in the configs below):
-  `npx -y -p context-keeper context-keeper-mcp`
-- **Global install:** `npm install -g context-keeper`, then use `"command": "context-keeper-mcp"`
+  `npx -y -p agent-context-keeper context-keeper-mcp`
+- **Global install:** `npm install -g agent-context-keeper`, then use `"command": "context-keeper-mcp"`
   with no `args`.
 - **From a clone:** `npm install` in the repo, then `"command": "node"` with
   `"args": ["/absolute/path/to/context-keeper/mcp/server.mjs"]`.
@@ -57,7 +57,7 @@ project (see above).
   "mcpServers": {
     "context-keeper": {
       "command": "npx",
-      "args": ["-y", "-p", "context-keeper", "context-keeper-mcp"]
+      "args": ["-y", "-p", "agent-context-keeper", "context-keeper-mcp"]
     }
   }
 }
@@ -70,7 +70,7 @@ project (see above).
   "mcpServers": {
     "context-keeper": {
       "command": "npx",
-      "args": ["-y", "-p", "context-keeper", "context-keeper-mcp"]
+      "args": ["-y", "-p", "agent-context-keeper", "context-keeper-mcp"]
     }
   }
 }
@@ -83,7 +83,7 @@ project (see above).
   "mcpServers": {
     "context-keeper": {
       "command": "npx",
-      "args": ["-y", "-p", "context-keeper", "context-keeper-mcp"]
+      "args": ["-y", "-p", "agent-context-keeper", "context-keeper-mcp"]
     }
   }
 }
@@ -96,7 +96,7 @@ project (see above).
   "servers": {
     "context-keeper": {
       "command": "npx",
-      "args": ["-y", "-p", "context-keeper", "context-keeper-mcp"]
+      "args": ["-y", "-p", "agent-context-keeper", "context-keeper-mcp"]
     }
   }
 }
@@ -109,7 +109,7 @@ project (see above).
   "context_servers": {
     "context-keeper": {
       "command": "npx",
-      "args": ["-y", "-p", "context-keeper", "context-keeper-mcp"],
+      "args": ["-y", "-p", "agent-context-keeper", "context-keeper-mcp"],
       "env": {}
     }
   }
@@ -119,7 +119,7 @@ project (see above).
 ### Claude Code
 
 ```bash
-claude mcp add context-keeper -- npx -y -p context-keeper context-keeper-mcp
+claude mcp add context-keeper -- npx -y -p agent-context-keeper context-keeper-mcp
 ```
 
 (If you installed the context-keeper plugin you already have the slash commands and automatic
@@ -132,7 +132,7 @@ hooks; the MCP server is for using the same tools in other editors.)
   "mcpServers": {
     "context-keeper": {
       "command": "npx",
-      "args": ["-y", "-p", "context-keeper", "context-keeper-mcp"],
+      "args": ["-y", "-p", "agent-context-keeper", "context-keeper-mcp"],
       "env": { "CONTEXT_KEEPER_DIR": "/path/to/your/project/.context-keeper" }
     }
   }

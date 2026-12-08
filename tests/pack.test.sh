@@ -13,7 +13,7 @@ fail() {
 
 cd "$REPO"
 npm pack --pack-destination "$T" >/dev/null 2>&1 || fail "npm pack"
-TARBALL="$(ls "$T"/context-keeper-*.tgz)"
+TARBALL="$(ls "$T"/*.tgz)"
 echo "ok    packed $(basename "$TARBALL")"
 
 tar -tzf "$TARBALL" | sed 's#^package/##' | sort >"$T/contents"
