@@ -15,7 +15,7 @@ Reload the state saved by `/context-keeper:checkpoint` so you can continue exact
    - Fall back to reconstructing context from `git status`, `git log --oneline -20`, and `git diff`, and offer to create a checkpoint with `/context-keeper:checkpoint`.
    - Stop here.
 3. If `.context-keeper/plan.md` exists, read it too — it holds the phased plan and changelog.
-4. Do **not** read files in `.context-keeper/transcripts/` unless the user explicitly asks — they are large raw transcripts. If deep recovery is needed, dispatch the `context-curator` agent to distill the newest one instead of reading it on the main thread.
+4. Do **not** read files in `.context-keeper/transcripts/` (present only when the transcript-backup hook is installed) unless the user explicitly asks — they are large raw transcripts. If deep recovery is needed, dispatch the `context-curator` agent to distill the newest one instead of reading it on the main thread.
 5. Summarize back to the user, briefly:
    - **Task** — what we're building.
    - **Where we left off** — status + what was in progress.

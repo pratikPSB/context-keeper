@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/backup-transcript.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/backup-transcript.sh\"",
             "statusMessage": "context-keeper: backing up transcript before compaction…",
             "timeout": 20
           }
@@ -19,7 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/session-start.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/session-start.sh\"",
             "timeout": 15
           }
         ]

@@ -63,6 +63,16 @@ claude --plugin-dir /path/to/context-keeper
 Run `/reload-plugins` after edits to pick up changes without restarting. Run the test suite
 with `npm install && npm test` (and `npm run test:pack` to test the packaged install).
 
+The commands, skill and agent live in [`plugin/`](plugin/). That folder is also a standalone,
+markdown-only edition of the plugin for the Claude plugin directory, which accepts hooks,
+`bin/` and npm dependencies only from Verified organizations. The root plugin loads the same
+files through the paths in `.claude-plugin/plugin.json` and adds the hooks. Check the
+directory edition with:
+
+```bash
+claude plugin validate --profile directory --strict plugin
+```
+
 ## Use it in any AI IDE
 
 context-keeper isn't only for Claude Code. The durable state lives in a plain `.context-keeper/`
