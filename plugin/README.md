@@ -29,9 +29,9 @@ Commit `STATE.md` and `plan.md` if you want the trail in version control.
 
 ## Full edition
 
-This marketplace edition contains only commands, a skill and an agent. The full edition adds
-automatic transcript backups before every compaction, a CLI and an MCP server for other AI
-IDEs. See the [project repository](https://github.com/pratikPSB/context-keeper) for details.
+This marketplace edition contains only commands, a skill and an agent. The full edition, in
+the project repository, adds automatic transcript backups before every compaction and support
+for other AI coding tools.
 
 ## License
 

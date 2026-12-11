@@ -15,7 +15,7 @@ Compaction is lossy and it happens automatically. If the only record of an impor
 
 1. **Plan in phases.** Break work into phases each small enough to finish in one session and valuable on its own. Use `/context-keeper:plan`. A phase you can't finish before compaction is too big.
 2. **Checkpoint before you lose it.** Snapshot state to `.context-keeper/STATE.md` with `/context-keeper:checkpoint` — before context fills, before a risky/heavy operation, and whenever you've made decisions worth keeping.
-3. **Use transcript backups if they exist.** Installs that include context-keeper's `PreCompact` hook copy the full transcript to `.context-keeper/transcripts/` before each compaction. Without that hook, the checkpoint is the only record, so checkpoint early.
+3. **Use transcript backups if they exist.** When transcript backups are enabled, the full transcript is copied to `.context-keeper/transcripts/` before each compaction. Without them, the checkpoint is the only record, so checkpoint early.
 4. **Resume clean.** In a fresh session, `/context-keeper:resume` reloads `STATE.md`. A clean context seeded from the checkpoint beats a compacted one.
 5. **Hand off at phase boundaries.** `/context-keeper:handoff` refreshes the checkpoint, updates docs, prepares a commit, and sets up the reset.
 

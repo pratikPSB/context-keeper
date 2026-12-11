@@ -12,10 +12,10 @@ Reload the state saved by `/context-keeper:checkpoint` so you can continue exact
 1. If the user passed a path argument, read that file. Otherwise read `.context-keeper/STATE.md`.
 2. If no checkpoint exists:
    - Say so plainly.
-   - Fall back to reconstructing context from `git status`, `git log --oneline -20`, and `git diff`, and offer to create a checkpoint with `/context-keeper:checkpoint`.
+   - Fall back to reconstructing context from the repository's current status, its last 20 commits, and its uncommitted changes, and offer to create a checkpoint with `/context-keeper:checkpoint`.
    - Stop here.
 3. If `.context-keeper/plan.md` exists, read it too — it holds the phased plan and changelog.
-4. Do **not** read files in `.context-keeper/transcripts/` (present only when the transcript-backup hook is installed) unless the user explicitly asks — they are large raw transcripts. If deep recovery is needed, dispatch the `context-curator` agent to distill the newest one instead of reading it on the main thread.
+4. Do **not** read files in `.context-keeper/transcripts/` (present only when transcript backups are enabled) unless the user explicitly asks — they are large raw transcripts. If deep recovery is needed, dispatch the `context-curator` agent to distill the newest one instead of reading it on the main thread.
 5. Summarize back to the user, briefly:
    - **Task** — what we're building.
    - **Where we left off** — status + what was in progress.

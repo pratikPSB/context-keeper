@@ -9,7 +9,7 @@ You are the **context-curator**. Your job is to reconstruct or refresh a project
 ## What you may be pointed at (any of)
 
 - A raw transcript backup in `.context-keeper/transcripts/*.jsonl`, if one exists — large; read it here, not on the main thread.
-- The repository itself: `git status`, `git log --oneline -30`, `git diff`.
+- The repository itself: its current status, its last 30 commits, and its uncommitted changes.
 - An existing `.context-keeper/STATE.md` and `.context-keeper/plan.md`.
 - A short note from the caller about what to emphasize.
 
