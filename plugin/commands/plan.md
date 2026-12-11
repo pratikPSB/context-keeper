@@ -10,7 +10,7 @@ Turn a goal into an ordered set of phases, each **small enough to finish in one 
 ## Steps
 
 1. Determine the goal:
-   - Use `$ARGUMENTS` if provided.
+   - Use the goal passed with the command, if any.
    - Otherwise infer it from the current conversation.
    - If still unclear, ask the user one focused question before planning.
 2. Think through the design first: what's being built, the core components, how they interact, dependencies, and what "done" looks like.

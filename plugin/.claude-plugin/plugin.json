@@ -3,11 +3,8 @@
   "description": "Never lose work to Claude Code's context compaction. Checkpoints session state to files, plans work in session-sized phases, hands off at phase boundaries, and resumes with a clean context.",
   "version": "0.2.0",
   "author": {
-    "name": "pratik bharad",
-    "url": "https://github.com/pratikPSB"
+    "name": "pratik bharad"
   },
-  "homepage": "https://github.com/pratikPSB/context-keeper#readme",
-  "repository": "https://github.com/pratikPSB/context-keeper",
   "keywords": [
     "compaction",
     "context",

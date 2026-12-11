@@ -9,10 +9,7 @@ Capture everything needed to resume this work in a **brand-new session with an e
 
 ## Steps
 
-1. Get a timestamp for the snapshot filename:
-   ```bash
-   date +%Y%m%d-%H%M%S
-   ```
+1. Get the current date and time, formatted as `YYYYMMDD-HHMMSS`, for the snapshot filename.
 2. Ensure `.context-keeper/checkpoints/` exists (relative to the project root).
 3. Review what has actually happened in this session — files read/edited, decisions made, commands run, what worked and what didn't. Be specific and truthful; **do not invent progress.**
 4. Write the checkpoint using the template below to **both**:
