@@ -16,5 +16,8 @@
     "handoff",
     "workflow"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "commands": "./plugin/commands/",
+  "agents": ["./plugin/agents/context-curator.md"],
+  "skills": "./plugin/skills/"
 }

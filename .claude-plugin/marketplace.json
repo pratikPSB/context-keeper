@@ -3,6 +3,9 @@
   "owner": {
     "name": "pratik bharad"
   },
+  "metadata": {
+    "description": "context-keeper: never lose work to context compaction."
+  },
   "plugins": [
     {
       "name": "context-keeper",
